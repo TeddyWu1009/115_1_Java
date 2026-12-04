@@ -1,0 +1,25 @@
+@startuml
+!pragma layout smetana
+skinparam classAttributeIconSize 0
+hide circle
+
+class SampleCase {
+  - capacity : int
+  - count : int
+  + SampleCase(capacity : int)
+  + getCapacity() : int
+  + getCount() : int
+  + getFreeSpace() : int
+  + store(amount : int) : boolean
+  + unload() : int
+}
+
+note right of SampleCase
+  建構：capacity 小於 1 改 1、大於 8 改 8；count 從 0 開始。
+  getFreeSpace = capacity - count，用算的，不另存欄位。
+  store：amount <= 0 或 amount > getFreeSpace() 時回傳 false，count 不變；
+         否則 count += amount，回傳 true。
+  unload：回傳目前 count 並歸 0；空盒回傳 0。
+  沒有 setter，外部只能透過 store、unload 改存量。
+end note
+@enduml

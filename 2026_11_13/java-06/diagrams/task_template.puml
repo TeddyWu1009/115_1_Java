@@ -1,0 +1,48 @@
+@startuml
+!pragma layout smetana
+skinparam classAttributeIconSize 0
+hide circle
+
+class MissionLog {
+  + {static} main(args : String[]) : void
+  ~ {static} runMission(script : int[], energy : int, samples : int) : void
+}
+
+class Mission {
+  - rover : Rover
+  - history : ArrayList<MissionStep>
+  - returned : boolean
+  + Mission(rover : Rover)
+  + run(script : int[]) : void
+  + countOk() : int
+  + lowestEnergy() : int
+}
+
+class Rover {
+  - energy : int
+  - samples : int
+  - actionCount : int
+  + execute(command : int) : String
+  + isStopped() : boolean
+}
+
+class MissionStep {
+  - command : int
+  - energy : int
+  - result : String
+}
+
+' 關聯（實線）：Mission 用欄位保存
+Mission --> "1" Rover : rover
+Mission --> "0..*" MissionStep : history
+
+' 相依（虛線）：MissionLog 只在方法中使用
+MissionLog ..> Rover : runMission 區域變數 new
+MissionLog ..> Mission : runMission 區域變數 new
+MissionLog ..> MissionStep : printReplay 經 getStep 讀取
+
+note bottom of Mission
+  部分成員圖：只列本週指定成員。
+  0..* 是模型允許的數量（空腳本為 0 筆），不是預設腳本的 3。
+end note
+@enduml
