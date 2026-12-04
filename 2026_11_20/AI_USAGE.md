@@ -19,7 +19,7 @@
 初始能源為零: 任務已停止 （預期 任務已停止） 相符
 耗盡後狀態維持: 0/0/0/0 （預期 0/0/0/0） 相符
 初始已達標: 任務已停止 （預期 任務已停止） 相符
-達標後狀態維持: 20/5/0/0 （預期 20/5/0/0） 相符 | 最終修改與commit |
+達標後狀態維持: 20/5/0/0 （預期 20/5/0/0） 相符 | 最終修改與commit |1bb85c235b2d8467a92d49d48810e66bf976b504
 |---|---|---|---|
 | 教師模擬回覆：HeavyRover 因父類別欄位 private，就在子類別再宣告一份 energy、samples | 拒絕：getter 讀 Rover 那份，drill 改子類別那份，形成兩份狀態；也沒檢查停止、沒計行動次數 | 預期鑽探後 12/3/1/1，錯誤版 20/0/0/1；15 行中 9 行不符，修正後 15 行全相符。完整輸出見 LAB_REPORT E2、E4 | ai-check/HeavyRover.java 刪重複欄位、補停止檢查、改用 spendEnergy／addSamples／countAction；【填 [AI] 與 [fix] commit】 |
 | 真實AI Claude：上傳第七週教材與本人完成的 Rover、HeavyRover，請它檢查並執行；另請它撰寫 ai-check 修正版、CargoRover 與 CargoRoverTry、heavy_practice.puml、README、DESIGN、LAB_REPORT | 採納：TODO 1–3 為本人完成碼，Claude 只執行驗證；CargoRover、CargoRoverTry 與文件由 Claude 撰寫，不是本人獨立寫的遷移 | Claude 在它的環境（JDK 21）執行：HeavyRoverTry 15 行全相符、六條路線與投影片表一致、CargoRoverTry 10 項全相符。本人電腦重跑 HeavyRoverTry：15 行全相符 |
